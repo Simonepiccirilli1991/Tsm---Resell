@@ -23,7 +23,6 @@ public class RetriveAcquistiPokemonService {
     private final BoxRepository boxRepository;
     private final CardRepository cardRepository;
 
-
     public List<Acquisto> retriveAcquistiPokemon(RetriveAcquistiPokemonRequest request){
         log.info("RetriveAcquistiPokemon service started with raw request: {}",request);
 
