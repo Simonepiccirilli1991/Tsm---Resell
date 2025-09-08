@@ -13,7 +13,7 @@ public class InventarioAcquisti {
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
     private Long id;
-    @Column(nullable = false,unique = true)
+    @Column(nullable = false,unique = true,name = "nomeAcquisto")
     private String nomeAcquisto;
     @Column(nullable = false)
     private String codiceProdotto;
@@ -24,5 +24,5 @@ public class InventarioAcquisti {
     @Column(nullable = false)
     private Integer quantitaDisponbile;
     @Column(nullable = false)
-    private GenereProdotto genereProdotto;
+    private String genereProdotto;
 }

@@ -44,7 +44,7 @@ public class AggiungiInventarioService {
             inventario.setCodiceProdotto(request.codiceProdotto());
             inventario.setQuantitaDisponbile(request.quantitaAcquistata());
             inventario.setQuantitaVenduta(0);
-            inventario.setGenereProdotto(request.genereProdotto());
+            inventario.setGenereProdotto(request.genereProdotto().name());
             inventario.setQuantitaVenduta(0);
         }
         // giro update inventario

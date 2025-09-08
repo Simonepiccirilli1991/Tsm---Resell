@@ -1,7 +1,6 @@
 package com.tsm.resell.db.pokemon.service;
 
 import com.tsm.resell.db.inventario.model.AggiungiInventarioRequest;
-import com.tsm.resell.db.inventario.model.AggiungiInventarioResponse;
 import com.tsm.resell.db.inventario.service.AggiungiInventarioService;
 import com.tsm.resell.db.inventario.util.GenereProdotto;
 import com.tsm.resell.db.pokemon.entity.AcquistoPokemonBox;
@@ -25,13 +24,12 @@ public class AggiungiAcquistoPokemonBoxService {
 
 
     @Transactional
-    public AggiungiPokemonResponse aggiungiPokemonBoxService(AcquistoPokemonBoxRequest request){
+    public AggiungiPokemonResponse aggiungiPokemonBoxService(AcquistoPokemonBoxRequest request) {
+        log.info("AggiungiPokemonBoxService started with raw request: {}", request);
 
-        log.info("AggiungiPokemonBoxService started with raw request: {}",request);
         // mappo requesto su dto
-        //TODO: nel mapper va gestito il cambio ora da localDate a Stringa
-        var acquisto = (AcquistoPokemonBox) mapper.mapRequestToDto(request,AcquistoPokemonBox.class);
-        log.info("E stato mappato l'acquisto : {}",acquisto);
+        var acquisto = (AcquistoPokemonBox) mapper.mapRequestToDto(request, AcquistoPokemonBox.class);
+        log.info("E stato mappato l'acquisto : {}", acquisto);
 
         //salvo acquisto
         var acquistoUp = boxRepository.save(acquisto);
@@ -41,9 +39,9 @@ public class AggiungiAcquistoPokemonBoxService {
         aggiungiInventarioService.aggiungiInventaro(inventario);
 
         // setto response
-        var response  = new AggiungiPokemonResponse("Acquisto aggiunto con successo",acquistoUp);
+        var response = new AggiungiPokemonResponse("Acquisto aggiunto con successo", acquistoUp);
+
         log.info("AggiungPokemonBoxService ended successfully");
-
         return response;
-
+    }
 }
