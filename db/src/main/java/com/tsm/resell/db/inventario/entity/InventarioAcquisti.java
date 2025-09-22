@@ -5,6 +5,8 @@ import com.tsm.resell.db.inventario.util.GenereProdotto;
 import jakarta.persistence.*;
 import lombok.Data;
 
+import java.util.Set;
+
 @Entity(name = "inventario_acquisti")
 @Data
 public class InventarioAcquisti {
@@ -25,4 +27,7 @@ public class InventarioAcquisti {
     private Integer quantitaDisponbile;
     @Column(nullable = false)
     private String genereProdotto;
+    @Column(nullable = false)
+    private String tipoProdotto;
+    private Set<String> idTransazioniAcquisti;
 }

@@ -46,6 +46,8 @@ public class AggiungiInventarioService {
             inventario.setQuantitaVenduta(0);
             inventario.setGenereProdotto(request.genereProdotto().name());
             inventario.setQuantitaVenduta(0);
+            // non mi ricordo se il ser va inizializzato
+            inventario.getIdTransazioniAcquisti().add(request.idTransazioneAcquisto());
         }
         // giro update inventario
         else {
@@ -55,6 +57,7 @@ public class AggiungiInventarioService {
 
             inventario.setQuantitaAcquistata(quantitaAcquistata);
             inventario.setQuantitaDisponbile(quantitaDisponibile);
+            inventario.getIdTransazioniAcquisti().add(request.idTransazioneAcquisto());
         }
         // rtorno inventario
         return inventario;
