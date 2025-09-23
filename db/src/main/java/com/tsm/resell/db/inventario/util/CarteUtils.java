@@ -19,7 +19,7 @@ public class CarteUtils {
     private static ObjectMapper mapper = new ObjectMapper().registerModule(new JavaTimeModule().addDeserializer(LocalDateTime.class, new LocalDateTimeDeserializer(DateTimeFormatter.ISO_LOCAL_DATE_TIME)));
 
 
-    public Object mapRequestToEntity(Object o, Class<?> c, String tracingId){
+    public Object mapRequestToEntity(Object o, Class<?> c){
 
         mapper.configure(DeserializationFeature.FAIL_ON_IGNORED_PROPERTIES, false);
         mapper.configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES,false);
@@ -27,7 +27,7 @@ public class CarteUtils {
         try{
             return mapper.convertValue(o,c);
         }catch (Exception e){
-            log.error("Error on mapRequestToEntity for object: {} , and tracingId: {}, with error: {}",o,tracingId,e.getMessage());
+            log.error("Error on mapRequestToEntity for object: {} , with error: {}",o,e.getMessage());
             throw new CarteException("Error on mapRequestToEntity",e.getMessage());
         }
     }

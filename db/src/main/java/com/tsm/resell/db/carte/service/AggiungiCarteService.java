@@ -29,12 +29,10 @@ public class AggiungiCarteService {
 
     @Transactional
     public AggiungiCarteResponse aggiungiCarteService(AggiungiCarteRequest request){
-        var tracingId = UUID.randomUUID().toString();
-        log.info("AggiungiCarteService started with raw request: {} , and tracingId: {}",request,tracingId);
 
-
+        log.info("AggiungiCarteService started with raw request: {} ",request);
         //mappo request su entity
-        var entity =(Carte) carteUtils.mapRequestToEntity(request, Carte.class,tracingId);
+        var entity =(Carte) carteUtils.mapRequestToEntity(request, Carte.class);
         // calcolo il totale
         var totale = request.quantita() * request.prezzoSingolo();
         // calcolo trxId
@@ -50,20 +48,20 @@ public class AggiungiCarteService {
         // setto response
         var resp = new AggiungiCarteResponse("Salvataggio avvenuto con successo",carta);
         // devo aggiungere ad invetario
-        aggiungiAdInventario(carta,tracingId);
+        aggiungiAdInventario(carta);
 
-        log.info("AggiungiCarteService ended successfully for tracingId: {}",tracingId);
+        log.info("AggiungiCarteService ended successfully ");
         return resp;
     }
 
-    private void aggiungiAdInventario(Carte carta,String tracingId){
+    private void aggiungiAdInventario(Carte carta){
 
-        log.info("aggiungiAdInventario started for tracingId: {}",tracingId);
+        log.info("aggiungiAdInventario started ");
         var inventario = new AggiungiInventarioRequest(carta.getNome(),carta.getCodice(),
                 carta.getQuantita(), GenereProdotto.valueOf(carta.getGenereProdotto()),
                 TipoProdotto.valueOf(carta.getTipoProdotto()),carta.getTrxId());
 
         aggiungiInventarioService.aggiungiInventaro(inventario);
-        log.info("aggiungiAdInventario ended successfully for tracingId: {}",tracingId);
+        log.info("aggiungiAdInventario ended successfully");
     }
 }

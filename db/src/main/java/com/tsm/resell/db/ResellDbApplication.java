@@ -6,8 +6,8 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 @SpringBootApplication
 public class ResellDbApplication {
 
-	public static void main(String[] args) {
-		SpringApplication.run(ResellDbApplication.class, args);
+	public void main() {
+		SpringApplication.run(ResellDbApplication.class);
 	}
 
 }
