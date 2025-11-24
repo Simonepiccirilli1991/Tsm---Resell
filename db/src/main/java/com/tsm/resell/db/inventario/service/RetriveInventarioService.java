@@ -15,11 +15,10 @@ public class RetriveInventarioService {
 
     private final InventarioRepo inventarioRepo;
 
+    public RetriveInventarioResponse retriveInventario(RetriveInventaroRequest request) {
+        log.info("RetriveInventaroService start with raw request: {}", request);
 
-    public RetriveInventarioResponse retriveInventario(RetriveInventaroRequest request){
-        log.info("RetriveInventaroService start with raw request: {}",request);
-
-        var inventario = switch (request){
+        var inventario = switch (request) {
             // caso nome
             case RetriveInventaroRequest i when !ObjectUtils.isEmpty(i.nome()) -> {
                 log.info("filtering ivnentario for nome");
@@ -28,11 +27,11 @@ public class RetriveInventarioService {
             // caso tipo genere
             case RetriveInventaroRequest i when !ObjectUtils.isEmpty(i.genereProdotto()) -> {
                 log.info("Filtering inventario for genere prodotto");
-                yield inventarioRepo.findByGenereAcquisto(i.genereProdotto().name());
+                yield inventarioRepo.findByGenereProdotto(i.genereProdotto().name());
             }
-            //TODO: filto per costo
+            // TODO: filto per costo
 
-            //TODO: filtra per data
+            // TODO: filtra per data
 
             // retrivo tutto
             default -> {

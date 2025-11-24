@@ -10,14 +10,14 @@ import java.util.List;
 import java.util.Optional;
 
 @Repository
-public interface InventarioRepo extends JpaRepository<InventarioAcquisti,Long> {
+public interface InventarioRepo extends JpaRepository<InventarioAcquisti, Long> {
 
     Optional<InventarioAcquisti> findByCodiceProdotto(String codiceProdotto);
 
-    Optional<InventarioAcquisti> findByNomeAcquisto(String nomeAcqusito);
+    Optional<InventarioAcquisti> findByNomeAcquisto(String nomeAcquisto);
 
-    @Query(value = "SELECT * FROM inventario_acquisti i WHEN i.nomeAcquisto := nomeAcquisto",nativeQuery = true)
+    @Query(value = "SELECT * FROM inventario_acquisti i WHERE i.nomeAcquisto = :nomeAcquisto", nativeQuery = true)
     List<InventarioAcquisti> findAllByNome(@Param("nomeAcquisto") String nome);
 
-    List<InventarioAcquisti> findByGenereAcquisto(String genereAcquisto);
+    List<InventarioAcquisti> findByGenereProdotto(String genereProdotto);
 }

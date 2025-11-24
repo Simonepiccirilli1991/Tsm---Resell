@@ -11,7 +11,7 @@
 	<groupId>com.tsm.resell</groupId>
 	<artifactId>orchestrator</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
-	<name>Resell Orchestrato</name>
+	<name>Resell Orchestrator</name>
 	<description>Resell Orchestrator MS</description>
 	<url/>
 	<licenses>
@@ -27,7 +27,7 @@
 		<url/>
 	</scm>
 	<properties>
-		<java.version>24</java.version>
+		<java.version>25</java.version>
 	</properties>
 	<dependencies>
 		<dependency>

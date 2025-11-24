@@ -2,4 +2,4 @@ spring:
   application.name: Resell Db
 
 
-logging.pattern.level: %5p [traceId=%X{tracingId}]
+logging.pattern.level: "%5p [traceId=%X{tracingId}]"

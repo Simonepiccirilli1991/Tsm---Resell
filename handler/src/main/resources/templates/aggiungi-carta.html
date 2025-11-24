@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <title>Aggiungi Carta</title>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+</head>
+
+<body>
+    <div class="container mt-5">
+        <h2>Aggiungi Carta</h2>
+        <div th:if="${message}" class="alert alert-success" role="alert">
+            <span th:text="${message}"></span>
+        </div>
+        <div th:if="${error}" class="alert alert-danger" role="alert">
+            <span th:text="${error}"></span>
+        </div>
+
+        <form action="#" th:action="@{/carte/aggiungi}" method="post">
+            <div class="mb-3">
+                <label for="nome" class="form-label">Nome *</label>
+                <input type="text" class="form-control" id="nome" name="nome" required>
+            </div>
+
+            <div class="mb-3">
+                <label for="dataAcquisto" class="form-label">Data Acquisto *</label>
+                <input type="datetime-local" class="form-control" id="dataAcquisto" name="dataAcquisto" required>
+            </div>
+
+            <div class="mb-3">
+                <label for="codice" class="form-label">Codice *</label>
+                <input type="text" class="form-control" id="codice" name="codice" required>
+            </div>
+
+            <div class="mb-3">
+                <label for="espansione" class="form-label">Espansione *</label>
+                <input type="text" class="form-control" id="espansione" name="espansione" required>
+            </div>
+
+            <div class="mb-3">
+                <label for="acquistatoPresso" class="form-label">Acquistato Presso *</label>
+                <input type="text" class="form-control" id="acquistatoPresso" name="acquistatoPresso" required>
+            </div>
+
+            <div class="mb-3">
+                <label for="tipoGiocoCarte" class="form-label">Tipo Gioco Carte *</label>
+                <select class="form-select" id="tipoGiocoCarte" name="tipoGiocoCarte" required>
+                    <option value="">Seleziona...</option>
+                    <option value="POKEMON">Pokemon</option>
+                    <option value="ONEPIECE">One Piece</option>
+                    <option value="MAGIC">Magic</option>
+                    <option value="ALTRO">Altro</option>
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label for="tipoProdotto" class="form-label">Tipo Prodotto *</label>
+                <select class="form-select" id="tipoProdotto" name="tipoProdotto" required>
+                    <option value="">Seleziona...</option>
+                    <option value="BOX">Box</option>
+                    <option value="SINGOLA">Singola</option>
+                </select>
+            </div>
+
+            <div class="mb-3 form-check">
+                <input type="checkbox" class="form-check-input" id="boxSealed" name="boxSealed" value="true">
+                <label class="form-check-label" for="boxSealed">Box Sealed</label>
+            </div>
+
+            <div class="mb-3 form-check">
+                <input type="checkbox" class="form-check-input" id="cartaSingola" name="cartaSingola" value="true">
+                <label class="form-check-label" for="cartaSingola">Carta Singola</label>
+            </div>
+
+            <div class="mb-3 form-check">
+                <input type="checkbox" class="form-check-input" id="cartaGradata" name="cartaGradata" value="true"
+                    onchange="toggleGradazione()">
+                <label class="form-check-label" for="cartaGradata">Carta Gradata</label>
+            </div>
+
+            <div id="gradazioneFields" style="display: none;">
+                <div class="mb-3">
+                    <label for="valoreGradazione" class="form-label">Valore Gradazione</label>
+                    <input type="text" class="form-control" id="valoreGradazione" name="valoreGradazione">
+                </div>
+
+                <div class="mb-3">
+                    <label for="enteGradazione" class="form-label">Ente Gradazione</label>
+                    <input type="text" class="form-control" id="enteGradazione" name="enteGradazione">
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label for="quantita" class="form-label">Quantita *</label>
+                <input type="number" class="form-control" id="quantita" name="quantita" required>
+            </div>
+
+            <div class="mb-3">
+                <label for="prezzoSingolo" class="form-label">Prezzo Singolo *</label>
+                <input type="number" step="0.01" class="form-control" id="prezzoSingolo" name="prezzoSingolo" required>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Aggiungi Carta</button>
+            <a href="/" class="btn btn-secondary">Indietro</a>
+        </form>
+    </div>
+
+    <script>
+        function toggleGradazione() {
+            const checkbox = document.getElementById('cartaGradata');
+            const fields = document.getElementById('gradazioneFields');
+            fields.style.display = checkbox.checked ? 'block' : 'none';
+
+            // Set required attribute based on checkbox state
+            document.getElementById('valoreGradazione').required = checkbox.checked;
+            document.getElementById('enteGradazione').required = checkbox.checked;
+        }
+    </script>
+</body>
+
+</html>
